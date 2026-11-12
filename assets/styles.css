@@ -511,6 +511,8 @@ a.interest-card h3 { color: #004EA2; }
   padding-bottom: 0;
 }
 .topic > h3 { margin-top: 1.6em; }
+/* Password form of a locked topic; 16px text also keeps iOS from zooming in. */
+.lock input, .lock button { font: inherit; }
 
 /* ---------- Academic journey (horizontal milestone timeline) ---------- */
 .journey {

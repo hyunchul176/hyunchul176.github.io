@@ -147,20 +147,50 @@
 
   // ---------- Looping clips: play only while on screen ----------
   // Users who ask for reduced motion get the poster and controls instead.
-  const clips = document.querySelectorAll("video.loop-clip");
-  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (clips.length && reduceMotion) {
-    clips.forEach((v) => { v.controls = true; });
-  } else if (clips.length && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) e.target.play().catch(() => {});
-        else e.target.pause();
-      });
-    }, { threshold: 0.25 });
-    clips.forEach((v) => io.observe(v));
-  } else {
-    clips.forEach((v) => { v.play().catch(() => {}); });
+  // Also called for the clips of a topic unlocked later (see below).
+  function watchClips(clips) {
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (clips.length && reduceMotion) {
+      clips.forEach((v) => { v.controls = true; });
+    } else if (clips.length && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) e.target.play().catch(() => {});
+          else e.target.pause();
+        });
+      }, { threshold: 0.25 });
+      clips.forEach((v) => io.observe(v));
+    } else {
+      clips.forEach((v) => { v.play().catch(() => {}); });
+    }
+  }
+  watchClips(document.querySelectorAll("video.loop-clip"));
+
+  // ---------- Research page: password-locked topic ----------
+  // Only the topic's encrypted HTML is published (made by tools/lock.mjs):
+  // the password gives the AES-GCM key through PBKDF2-SHA256.
+  const lock = document.getElementById("humanoid-lock");
+  if (lock) {
+    const sealed = JSON.parse(document.getElementById("humanoid-sealed").textContent);
+    const bytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+    const status = lock.querySelector("[role=status]");
+    lock.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      status.textContent = "Checking…";
+      try {
+        const pw = await crypto.subtle.importKey("raw",
+          new TextEncoder().encode(lock.querySelector("input").value), "PBKDF2", false, ["deriveKey"]);
+        const key = await crypto.subtle.deriveKey(
+          { name: "PBKDF2", hash: "SHA-256", salt: bytes(sealed.salt), iterations: sealed.iter },
+          pw, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+        const html = await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(sealed.iv) }, key, bytes(sealed.data));
+        const topic = lock.parentElement;
+        lock.outerHTML = new TextDecoder().decode(html);
+        watchClips(topic.querySelectorAll("video.loop-clip"));
+      } catch (err) {
+        status.textContent = "Wrong password.";
+      }
+    });
   }
 
   // ---------- Carousels ----------

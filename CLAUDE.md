@@ -96,3 +96,8 @@ before implementation rather than after mistakes.
 - When updating publications, preserve the corresponding-author marker
   (`<sup>*</sup>`) and the convention of bolding the site owner's name
   (`<strong>Park, H.</strong>`).
+- The "Humanoid drivers" topic of `research.html` is password-locked until
+  its papers are public (at least as a preprint): the page holds only its
+  encrypted HTML. To edit it, run `tools/lock.mjs open`, edit
+  `private/humanoid.html` (git-ignored), then `seal`. Ask the user for the
+  password; never commit it.

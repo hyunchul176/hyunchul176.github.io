@@ -17,7 +17,7 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="assets/styles.css?v=11" />
+  <link rel="stylesheet" href="assets/styles.css?v=12" />
 </head>
 <body>
 
@@ -104,183 +104,13 @@
     <section class="topic t-humanoid">
     <h2 id="humanoid-v2x">V2X-aware humanoid drivers</h2>
 
-    <p>
-      My goal is a general-purpose humanoid robot that sits in the
-      driver's seat of an existing car and drives it with the car's own
-      steering wheel and pedals, at road speed and in real traffic,
-      without being wired into the car's electronic controls. Such a
-      robot would automate vehicles already on the road by replacing the
-      driver rather than the vehicle. A driving model built for
-      drive-by-wire cars is not enough for this: the robot steers with
-      its arms, brakes with its feet and sees through a camera on its
-      own head, and at speed the car's motion moves the driver. My
-      Ph.D. research closes this embodiment gap one piece at a time,
-      first in physics simulation of a seated Unitree&nbsp;G1 in a micro
-      electric vehicle, then on the physical robot and a real vehicle.
-    </p>
-
-    <nav class="journey roadmap" aria-label="Steps toward a humanoid driver">
-      <a class="journey-item" href="#step-1">
-        <div class="journey-dot"></div>
-        <div class="journey-date">Step 1</div>
-        <div class="journey-label">Body</div>
-      </a>
-      <a class="journey-item" href="#step-2">
-        <div class="journey-dot"></div>
-        <div class="journey-date">Step 2</div>
-        <div class="journey-label">Eyes</div>
-      </a>
-      <a class="journey-item" href="#step-3">
-        <div class="journey-dot"></div>
-        <div class="journey-date">Step 3</div>
-        <div class="journey-label">Brain</div>
-      </a>
-      <a class="journey-item" href="#step-4">
-        <div class="journey-dot"></div>
-        <div class="journey-date">Step 4</div>
-        <div class="journey-label">Road</div>
-      </a>
-      <a class="journey-item planned" href="#step-5">
-        <div class="journey-dot"></div>
-        <div class="journey-date">Step 5</div>
-        <div class="journey-label">Real robot</div>
-      </a>
-      <a class="journey-item planned" href="#step-6">
-        <div class="journey-dot"></div>
-        <div class="journey-date">Step 6</div>
-        <div class="journey-label">Real car</div>
-      </a>
-      <div class="journey-item goal">
-        <div class="journey-dot"></div>
-        <div class="journey-date">Goal</div>
-        <div class="journey-label">Humanoid driver on real roads</div>
-      </div>
-    </nav>
-    <p class="note">
-      Steps 1&ndash;4 are in simulation (filled dots); steps 5&ndash;6
-      are planned for the physical robot (open dots).
-    </p>
-
-    <h3 id="step-1">Step 1. Body: how the car moves the driver</h3>
-    <div class="pub no-fig">
-      <div class="pub-body">
-        <p class="pub-title">When the Car Moves the Driver: Body Loops and the Speed Limit of a Simulated Humanoid Driver</p>
-        <p class="pub-authors"><span class="me">Park, H.</span>, &amp; Kim, I.<sup>*</sup></p>
-        <p class="pub-venue">In preparation, 2026.</p>
-        <p class="pub-desc">
-          At road speed, the car's lateral acceleration closes two loops
-          through the robot's body: the inertial load leaks into the
-          steering wheel (biodynamic feedthrough), and the tires'
-          aligning torque turns the wheel against the robot's compliant
-          arms. Three responses of the seated robot, all measurable
-          outside the vehicle, describe these loops. They account for
-          the speed the robot loses against a drive-by-wire car and
-          predict its speed limit before it drives.
-        </p>
-      </div>
-    </div>
-    <figure class="theme-fig clip">
-      <video class="loop-clip" src="assets/clips/paper-a-dlc.mp4" poster="assets/clips/paper-a-dlc.jpg" width="1200" height="706" muted loop playsinline preload="none" aria-label="Two simulated humanoid drivers doing a double lane change at 55 km/h; the top one leaves the lane corridors, the bottom one stays inside"></video>
-      <figcaption>A simulated G1 drives a double lane change at 55&nbsp;km/h (ISO&nbsp;3888-1 dimensions). With a driver tuned on the robot's steering-command response alone (top), the body loops make the car oscillate and leave the lane corridors; the driver tuned on all three identified responses (bottom) keeps it inside.</figcaption>
-    </figure>
-
-    <h3 id="step-2">Step 2. Eyes: a camera on a swaying head</h3>
-    <div class="pub no-fig">
-      <div class="pub-body">
-        <p class="pub-title">Seeing from a Swaying Body: Designing Head-Camera Compensation for Humanoid Robot Drivers from Off-Vehicle Tests</p>
-        <p class="pub-authors"><span class="me">Park, H.</span>, &amp; Kim, I.<sup>*</sup></p>
-        <p class="pub-venue">In preparation, 2026.</p>
-        <p class="pub-desc">
-          The robot sees the road through a camera on its own body. The
-          car's motion and the robot's own steering sway its torso, so
-          the camera moves and closes a loop through perception that a
-          windshield camera does not have. The paper identifies this
-          camera motion off the vehicle, derives what a compensation must
-          achieve, including the moment its pose estimate must refer to,
-          and predicts the closed-loop speed limit before the robot
-          drives.
-        </p>
-      </div>
-    </div>
-    <figure class="theme-fig clip">
-      <video class="loop-clip" src="assets/clips/paper-e.mp4" poster="assets/clips/paper-e.jpg" width="1200" height="800" muted loop playsinline preload="none" aria-label="Simulated humanoid robot driving a double lane change, with its head-camera view and a windshield-camera view side by side"></video>
-      <figcaption>A simulated G1 drives a double lane change at 45&nbsp;km/h with a windshield camera fixed to the vehicle. The camera on its head turns with the torso, because the G1 has no neck, and rolls and shifts relative to the car with every turn (recorded Isaac Lab run, re-rendered in PyBullet, 0.6&times; speed).</figcaption>
-    </figure>
-
-    <h3 id="step-3">Step 3. Brain: what a driving model must know about the body</h3>
-    <div class="pub no-fig">
-      <div class="pub-body">
-        <p class="pub-title">What an End-to-End Driving Brain Must Know About a Humanoid Body: Closed-Loop Evaluation with an Identified Robot Driver</p>
-        <p class="pub-authors"><span class="me">Park, H.</span>, &amp; Kim, I.<sup>*</sup></p>
-        <p class="pub-venue">In preparation, 2026.</p>
-        <p class="pub-desc">
-          Open end-to-end driving models are trained and benchmarked on
-          drive-by-wire vehicles, whose steering follows a command at
-          once. This paper places an identified humanoid body between two
-          open driving models and the vehicle of a closed-loop CARLA
-          benchmark, and asks what the driving model must know about the
-          body, such as its steering-rate limit and how two hands turn a
-          wheel through large angles.
-        </p>
-      </div>
-    </div>
-
-    <h3 id="step-4">Step 4. Road: what the intersection must tell the robot</h3>
-    <div class="pub no-fig">
-      <div class="pub-body">
-        <p class="pub-title">Roadside Information, Yellow Intervals and Crossing Capacity for Humanoid Robot Drivers: A Matched-Safety Simulation at an Occluded Intersection</p>
-        <p class="pub-authors"><span class="me">Park, H.</span>, &amp; Kim, I.<sup>*</sup></p>
-        <p class="pub-venue">In preparation, 2026.</p>
-        <p class="pub-desc">
-          At an occluded intersection modeled on our C-V2X testbed,
-          planners with camera-only or camera-plus-V2X information drive
-          through simulated humanoid bodies, all tuned to the same safety
-          limits. The paper asks which roadside information such drivers
-          need, how much of their body the planner must know (for
-          example, a slow one-foot move from accelerator to brake), and
-          what this means for yellow intervals and crossing capacity.
-        </p>
-      </div>
-    </div>
-    <figure class="theme-fig clip">
-      <video class="loop-clip" src="assets/clips/paper-c.mp4" poster="assets/clips/paper-c.jpg" width="1200" height="680" muted loop playsinline preload="none" aria-label="Top view of two simulated runs past a pedestrian hidden behind a parked van, with camera-only and camera-plus-V2X planners"></video>
-      <figcaption>One simulated run in which a pedestrian steps out from behind a parked van, with the G1 robot at the wheel. Tuned to the same safety limits, the camera-only planner slows to near walking pace for a pedestrian who might be hidden, while the planner that also receives the roadside sensors' object list over V2X slows only briefly and crosses sooner.</figcaption>
-    </figure>
-
-    <h3 id="step-5">Step 5. Real robot: predicting driving limits from bench tests</h3>
-    <div class="pub no-fig">
-      <div class="pub-body">
-        <p class="pub-title">Bench-to-Road Prediction for a Physical Humanoid Driver (working title)</p>
-        <p class="pub-authors"><span class="me">Park, H.</span>, &amp; Kim, I.<sup>*</sup></p>
-        <p class="pub-venue">Planned, 2027.</p>
-        <p class="pub-desc">
-          Measures the body responses of a physical Unitree&nbsp;G1 on a
-          bench and on a six-axis motion platform with a driver's-seat
-          mock-up, and tests whether these measurements predict its
-          driving limits, as they do in simulation. It also measures the
-          pedal control and accelerator-to-brake transitions that the
-          later steps rely on.
-        </p>
-      </div>
-    </div>
-
-    <h3 id="step-6">Step 6. Real car: a closed track and a V2X intersection</h3>
-    <div class="pub no-fig">
-      <div class="pub-body">
-        <p class="pub-title">A Humanoid Robot Driving a Real Micro Electric Vehicle on a Closed Track and at a V2X Intersection (working title)</p>
-        <p class="pub-authors"><span class="me">Park, H.</span>, &amp; Kim, I.<sup>*</sup></p>
-        <p class="pub-venue">Planned, 2028.</p>
-        <p class="pub-desc">
-          The physical G1 drives a micro electric vehicle with its own
-          steering wheel and pedals, using removable adapters and a
-          safety driver with an auxiliary brake but no connection to the
-          vehicle's electronic controls. It drives first on a closed
-          track, at speeds raised step by step below the limits predicted
-          in step 5, and then at our V2X testbed intersection, where it
-          receives traffic information from the infrastructure.
-        </p>
-      </div>
-    </div>
+    <form class="lock" id="humanoid-lock">
+      <p>This topic covers unpublished work. Enter the password to view it.</p>
+      <input type="password" aria-label="Password" required>
+      <button type="submit">View</button>
+      <span class="note" role="status"></span>
+    </form>
+    <script type="application/json" id="humanoid-sealed">{"iter":600000,"salt":"f1f2vEZmHnLxBJpPdh5N6Q==","iv":"auBQUUu4TkclpoaO","data":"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"}</script>
 
     </section>
 
@@ -413,6 +243,6 @@
 
 </div>
 
-<script src="assets/script.js?v=10"></script>
+<script src="assets/script.js?v=11"></script>
 </body>
 </html>

@@ -20,3 +20,6 @@ Images/
 
 # Local working files — kept out of the published site
 *.docx
+
+# Plain HTML of the password-locked research topic (sealed into research.html by tools/lock.mjs)
+private/
